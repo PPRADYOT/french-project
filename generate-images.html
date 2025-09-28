@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Placeholder Images for Cannes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .canvas-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+        canvas {
+            border: 1px solid #ddd;
+            margin: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            background: #d4ac0d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #b7950b;
+        }
+    </style>
+</head>
+<body>
+    <h1>Generate Cannes Images</h1>
+    <p>This tool creates beautiful placeholder images for the Cannes website.</p>
+    
+    <div class="canvas-container">
+        <h3>Cannes Coastline (800x600)</h3>
+        <canvas id="coastline" width="800" height="600"></canvas>
+        <br>
+        <button onclick="downloadImage('coastline', 'cannes-coastline.jpg')">Download</button>
+    </div>
+    
+    <div class="canvas-container">
+        <h3>La Croisette (600x400)</h3>
+        <canvas id="croisette" width="600" height="400"></canvas>
+        <br>
+        <button onclick="downloadImage('croisette', 'la-croisette.jpg')">Download</button>
+    </div>
+    
+    <div class="canvas-container">
+        <h3>Palais des Festivals (600x400)</h3>
+        <canvas id="palais" width="600" height="400"></canvas>
+        <br>
+        <button onclick="downloadImage('palais', 'palais-festivals.jpg')">Download</button>
+    </div>
+    
+    <div class="canvas-container">
+        <h3>Le Suquet (600x400)</h3>
+        <canvas id="suquet" width="600" height="400"></canvas>
+        <br>
+        <button onclick="downloadImage('suquet', 'le-suquet.jpg')">Download</button>
+    </div>
+    
+    <div class="canvas-container">
+        <h3>Lérins Islands (1200x800)</h3>
+        <canvas id="lerins" width="1200" height="800"></canvas>
+        <br>
+        <button onclick="downloadImage('lerins', 'lerins-islands.jpg')">Download</button>
+    </div>
+    
+    <div class="canvas-container">
+        <h3>Forville Market (600x400)</h3>
+        <canvas id="market" width="600" height="400"></canvas>
+        <br>
+        <button onclick="downloadImage('market', 'forville-market.jpg')">Download</button>
+    </div>
+
+    <script>
+        // Generate beautiful gradient images with overlays
+        function createImage(canvasId, colors, text, subtitle = '') {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Create gradient background
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            colors.forEach((color, index) => {
+                gradient.addColorStop(index / (colors.length - 1), color);
+            });
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Add overlay pattern
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+            for (let i = 0; i < canvas.width; i += 40) {
+                for (let j = 0; j < canvas.height; j += 40) {
+                    if ((i + j) % 80 === 0) {
+                        ctx.fillRect(i, j, 20, 20);
+                    }
+                }
+            }
+            
+            // Add text
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.font = 'bold 48px Arial';
+            ctx.textAlign = 'center';
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+            ctx.shadowBlur = 10;
+            ctx.fillText(text, canvas.width / 2, canvas.height / 2 - 20);
+            
+            if (subtitle) {
+                ctx.font = '24px Arial';
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+                ctx.fillText(subtitle, canvas.width / 2, canvas.height / 2 + 30);
+            }
+            
+            // Add decorative elements
+            ctx.shadowColor = 'transparent';
+            ctx.fillStyle = 'rgba(212, 172, 13, 0.6)';
+            ctx.fillRect(canvas.width / 2 - 100, canvas.height / 2 + 60, 200, 3);
+        }
+        
+        // Generate all images
+        createImage('coastline', ['#1e3a8a', '#4a90e2', '#87ceeb'], 'CANNES', 'Côte d\'Azur');
+        createImage('croisette', ['#d4ac0d', '#f4c542', '#f8dc7c'], 'LA CROISETTE', 'Luxury Boulevard');
+        createImage('palais', ['#e74c3c', '#c0392b', '#a93226'], 'PALAIS', 'des Festivals');
+        createImage('suquet', ['#27ae60', '#2ecc71', '#58d68d'], 'LE SUQUET', 'Old Town');
+        createImage('lerins', ['#2c3e50', '#34495e', '#5d6d7e'], 'LÉRINS ISLANDS', 'Sacred & Serene');
+        createImage('market', ['#e67e22', '#f39c12', '#f7dc6f'], 'MARCHÉ', 'Forville');
+        
+        function downloadImage(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/jpeg', 0.9);
+            link.click();
+        }
+        
+        // Auto-download all images
+        setTimeout(() => {
+            if (confirm('Download all images automatically?')) {
+                downloadImage('coastline', 'cannes-coastline.jpg');
+                setTimeout(() => downloadImage('croisette', 'la-croisette.jpg'), 500);
+                setTimeout(() => downloadImage('palais', 'palais-festivals.jpg'), 1000);
+                setTimeout(() => downloadImage('suquet', 'le-suquet.jpg'), 1500);
+                setTimeout(() => downloadImage('lerins', 'lerins-islands.jpg'), 2000);
+                setTimeout(() => downloadImage('market', 'forville-market.jpg'), 2500);
+            }
+        }, 2000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cannes: A Connoisseur's Guide to the Soul of the French Riviera</title>
+    
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Discover the authentic soul of Cannes beyond the red carpet. An immersive guide to the French Riviera's most enchanting city.">
+    <meta name="keywords" content="Cannes, French Riviera, Tourism, Travel Guide, Film Festival, Provence">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- External Libraries with fallback handling -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" onerror="console.log('GSAP failed to load')"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" onerror="console.log('ScrollTrigger failed to load')"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js" onerror="console.log('TextPlugin failed to load')"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/barba.js/2.9.7/barba.min.js" onerror="console.log('Barba failed to load')"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.0.19/lenis.min.js" onerror="console.log('Lenis failed to load')"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" onerror="console.log('AOS failed to load')"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Advanced Loading Screen -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <!-- Animated Background Elements -->
+            <div class="loader-bg-animation">
+                <div class="floating-particle"></div>
+                <div class="floating-particle"></div>
+                <div class="floating-particle"></div>
+                <div class="floating-particle"></div>
+                <div class="floating-particle"></div>
+            </div>
+            
+            <!-- Main Logo Section -->
+            <div class="loader-logo">
+                <div class="logo-container">
+                    <div class="logo-letter" data-letter="C">C</div>
+                    <div class="logo-letter" data-letter="A">A</div>
+                    <div class="logo-letter" data-letter="N">N</div>
+                    <div class="logo-letter" data-letter="N">N</div>
+                    <div class="logo-letter" data-letter="E">E</div>
+                    <div class="logo-letter" data-letter="S">S</div>
+                </div>
+                <div class="loader-subtitle">
+                    <span class="subtitle-text" data-en="French Riviera" data-fr="Côte d'Azur">French Riviera</span>
+                </div>
+            </div>
+            
+            <!-- Loading Progress Section -->
+            <div class="loader-progress-section">
+                <div class="loader-bar">
+                    <div class="loader-progress"></div>
+                    <div class="loader-glow"></div>
+                </div>
+                <div class="loader-percentage">0%</div>
+                <div class="loader-status" data-en="Loading Experience..." data-fr="Chargement de l'expérience...">Loading Experience...</div>
+            </div>
+            
+            <!-- Decorative Elements -->
+            <div class="loader-decorations">
+                <div class="decoration-line decoration-line-1"></div>
+                <div class="decoration-line decoration-line-2"></div>
+                <div class="decoration-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Overlay Transition -->
+        <div class="loader-overlay-transition"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>CANNES</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#hero" class="nav-link" data-en="Home" data-fr="Accueil">Home</a></li>
+                <li class="nav-item"><a href="#history" class="nav-link" data-en="History" data-fr="Histoire">History</a></li>
+                <li class="nav-item"><a href="#attractions" class="nav-link" data-en="Attractions" data-fr="Attractions">Attractions</a></li>
+                <li class="nav-item"><a href="#hidden-gems" class="nav-link" data-en="Hidden Gems" data-fr="Trésors Cachés">Hidden Gems</a></li>
+                <li class="nav-item"><a href="#cuisine" class="nav-link" data-en="Cuisine" data-fr="Cuisine">Cuisine</a></li>
+                <li class="nav-item"><a href="#itinerary" class="nav-link" data-en="Itinerary" data-fr="Itinéraire">Itinerary</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="lang-toggle" id="lang-toggle" title="Switch Language">
+                    <span class="lang-flag">🇫🇷</span>
+                    <span class="lang-text">FR</span>
+                </button>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Wrapper -->
+    <div data-barba="wrapper">
+        <div data-barba="container" data-barba-namespace="home">
+            
+            <!-- Hero Section -->
+            <section id="hero" class="hero">
+                <div class="hero-bg">
+                    <video autoplay muted loop class="hero-video">
+                        <source src="https://cdn.pixabay.com/vimeo/459977178/cannes-45997.mp4?width=1280&hash=5e8b1e8f1b3e7b7b7b7b7b7b7b7b7b7b" type="video/mp4">
+                    </video>
+                    <div class="hero-overlay"></div>
+                </div>
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1 class="hero-title">
+                            <span class="title-line">CANNES</span>
+                            <span class="title-line" data-en="A Connoisseur's Guide" data-fr="Guide du Connaisseur">A Connoisseur's Guide</span>
+                        </h1>
+                        <p class="hero-subtitle" data-en="To the Soul of the French Riviera" data-fr="L'Âme de la Côte d'Azur">To the Soul of the French Riviera</p>
+                        <div class="hero-description">
+                            <p data-en="Experience the profound sensory duality of a city where glamour meets authentic Provençal charm" data-fr="Découvrez la dualité sensorielle profonde d'une ville où le glamour rencontre le charme provençal authentique">Experience the profound sensory duality of a city where glamour meets authentic Provençal charm</p>
+                        </div>
+                        <button class="hero-cta" id="explore-btn">
+                            <span data-en="Explore the Journey" data-fr="Découvrir le Voyage">Explore the Journey</span>
+                            <div class="btn-arrow">→</div>
+                        </button>
+                    </div>
+                    <div class="hero-scroll">
+                        <div class="scroll-indicator">
+                            <span data-en="Scroll to discover" data-fr="Faites défiler pour découvrir">Scroll to discover</span>
+                            <div class="scroll-line"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Introduction Section -->
+            <section id="intro" class="intro-section">
+                <div class="container">
+                    <div class="intro-content">
+                        <div class="intro-text">
+                            <h2 class="section-title" data-en="The Enduring Allure of a City of Contrasts" data-fr="L'Attrait Durable d'une Ville de Contrastes">The Enduring Allure of a City of Contrasts</h2>
+                            <div class="intro-grid">
+                                <div class="intro-left">
+                                    <p class="intro-paragraph" data-en="The experience of Cannes is one of profound sensory duality. To arrive in May is to be swept into a maelstrom of glamour, a whirlwind of flashing camera bulbs, the staccato rhythm of a dozen languages spoken on the steps of the Palais des Festivals." data-fr="L'expérience de Cannes est celle d'une profonde dualité sensorielle. Arriver en mai, c'est être emporté dans un tourbillon de glamour, un tourbillon de flashs d'appareils photo, le rythme saccadé d'une douzaine de langues parlées sur les marches du Palais des Festivals.">
+                                        The experience of Cannes is one of profound sensory duality. To arrive in May is to be swept into a maelstrom of glamour, a whirlwind of flashing camera bulbs, the staccato rhythm of a dozen languages spoken on the steps of the Palais des Festivals.
+                                    </p>
+                                    <p class="intro-paragraph" data-en="Yet, to arrive on a quiet morning in October is to discover an entirely different city. It is the scent of salt and pine on the breeze from the Lérins Islands, the gentle clinking of pétanque balls in the shade of plane trees." data-fr="Pourtant, arriver un matin tranquille d'octobre, c'est découvrir une ville entièrement différente. C'est le parfum de sel et de pin dans la brise des îles de Lérins, le doux cliquetis des boules de pétanque à l'ombre des platanes.">
+                                        Yet, to arrive on a quiet morning in October is to discover an entirely different city. It is the scent of salt and pine on the breeze from the Lérins Islands, the gentle clinking of pétanque balls in the shade of plane trees.
+                                    </p>
+                                </div>
+                                <div class="intro-right">
+                                <div class="intro-image">
+                                        <img src="images/cannes-coastline.jpg" alt="Cannes coastline" loading="lazy">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section id="history" class="history-section">
+                <div class="container">
+                    <h2 class="section-title" data-en="The Genesis of Glamour" data-fr="La Genèse du Glamour">The Genesis of Glamour</h2>
+                    <div class="timeline">
+                        <div class="timeline-item" data-year="2nd Century BC">
+                            <div class="timeline-content">
+                                <h3 data-en="Ancient Origins" data-fr="Origines Antiques">Ancient Origins</h3>
+                                <p data-en="The earliest known settlement, dating to the 2nd century BC, was a Ligurian outpost named Aegitna. Its position on the crescent of the Gulf of Napoule made it a valuable port of call." data-fr="Le plus ancien établissement connu, datant du IIe siècle av. J.-C., était un avant-poste ligurien nommé Aegitna. Sa position sur le croissant du golfe de Napoule en faisait une escale précieuse.">The earliest known settlement, dating to the 2nd century BC, was a Ligurian outpost named Aegitna. Its position on the crescent of the Gulf of Napoule made it a valuable port of call.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" data-year="410 AD">
+                            <div class="timeline-content">
+                                <h3 data-en="Monastic Stronghold" data-fr="Forteresse Monastique">Monastic Stronghold</h3>
+                                <p data-en="The city came under the protection of the monks of the Lérins Abbey, founded around 410 AD by Saint Honoratus on the nearby island now bearing his name." data-fr="La ville passa sous la protection des moines de l'abbaye de Lérins, fondée vers 410 après J.-C. par saint Honorat sur l'île voisine qui porte maintenant son nom.">The city came under the protection of the monks of the Lérins Abbey, founded around 410 AD by Saint Honoratus on the nearby island now bearing his name.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" data-year="1834">
+                            <div class="timeline-content">
+                                <h3 data-en="The Brougham Effect" data-fr="L'Effet Brougham">The Brougham Effect</h3>
+                                <p data-en="Lord Henry Brougham's chance encounter with Cannes due to a cholera epidemic transformed the modest village into an international resort." data-fr="La rencontre fortuite de Lord Henry Brougham avec Cannes due à une épidémie de choléra transforma le modeste village en station internationale.">Lord Henry Brougham's chance encounter with Cannes due to a cholera epidemic transformed the modest village into an international resort.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" data-year="1946">
+                            <div class="timeline-content">
+                                <h3 data-en="Birth of the Film Festival" data-fr="Naissance du Festival de Cannes">Birth of the Film Festival</h3>
+                                <p data-en="The Cannes Film Festival was reborn in the optimistic post-war atmosphere, cementing the city's global identity as a center of glamour and culture." data-fr="Le Festival de Cannes renaît dans l'atmosphère optimiste de l'après-guerre, consolidant l'identité mondiale de la ville comme centre de glamour et de culture.">The Cannes Film Festival was reborn in the optimistic post-war atmosphere, cementing the city's global identity as a center of glamour and culture.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Attractions Section -->
+            <section id="attractions" class="attractions-section">
+                <div class="container">
+                    <h2 class="section-title" data-en="The Grand Stage" data-fr="La Grande Scène">The Grand Stage</h2>
+                    <div class="attractions-grid">
+                        <div class="attraction-card" data-attraction="croisette">
+                            <div class="card-image">
+                                <img src="images/la-croisette.jpg" alt="La Croisette" loading="lazy">
+                            </div>
+                            <div class="card-content">
+                                <h3 data-en="La Croisette" data-fr="La Croisette">La Croisette</h3>
+                                <p data-en="The 3-kilometer arc of pine- and palm-shaded pavement that separates the city from the azure Mediterranean." data-fr="L'arc de 3 kilomètres de trottoir ombragé de pins et de palmiers qui sépare la ville de la Méditerranée azurée.">The 3-kilometer arc of pine- and palm-shaded pavement that separates the city from the azure Mediterranean.</p>
+                                <button class="card-btn" data-en="Explore" data-fr="Explorer">Explore</button>
+                            </div>
+                        </div>
+                        
+                        <div class="attraction-card" data-attraction="palais">
+                            <div class="card-image">
+                                <img src="images/palais-festivals.jpg" alt="Palais des Festivals" loading="lazy">
+                            </div>
+                            <div class="card-content">
+                                <h3 data-en="Palais des Festivals" data-fr="Palais des Festivals">Palais des Festivals</h3>
+                                <p data-en="The epicenter of the city's event-driven economy, home to the famous red carpet and 24 steps to stardom." data-fr="L'épicentre de l'économie événementielle de la ville, domicile du célèbre tapis rouge et des 24 marches vers la célébrité.">The epicenter of the city's event-driven economy, home to the famous red carpet and 24 steps to stardom.</p>
+                                <button class="card-btn" data-en="Explore" data-fr="Explorer">Explore</button>
+                            </div>
+                        </div>
+                        
+                        <div class="attraction-card" data-attraction="lesuquet">
+                            <div class="card-image">
+                                <img src="images/le-suquet.jpg" alt="Le Suquet" loading="lazy">
+                            </div>
+                            <div class="card-content">
+                                <h3 data-en="Le Suquet" data-fr="Le Suquet">Le Suquet</h3>
+                                <p data-en="The city's historic heart rising steeply behind the Vieux Port, offering authentic Provençal atmosphere." data-fr="Le cœur historique de la ville qui s'élève abruptement derrière le Vieux Port, offrant une atmosphère provençale authentique.">The city's historic heart rising steeply behind the Vieux Port, offering authentic Provençal atmosphere.</p>
+                                <button class="card-btn" data-en="Explore" data-fr="Explorer">Explore</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hidden Gems Section -->
+            <section id="hidden-gems" class="hidden-gems-section">
+                <div class="parallax-bg">
+                    <img src="images/lerins-islands.jpg" alt="Lérins Islands" class="parallax-img">
+                </div>
+                <div class="container">
+                    <h2 class="section-title light" data-en="Beyond the Red Carpet" data-fr="Au-delà du Tapis Rouge">Beyond the Red Carpet</h2>
+                    <div class="gems-grid">
+                        <div class="gem-item">
+                            <div class="gem-icon">🏦️</div>
+                            <h3 data-en="Lérins Islands" data-fr="Îles de Lérins">Lérins Islands</h3>
+                            <p data-en="A mere 15-minute ferry ride transports visitors to an archipelago representing the historical and spiritual soul of the region." data-fr="Un simple trajet en ferry de 15 minutes transporte les visiteurs vers un archipel représentant l'âme historique et spirituelle de la région.">A mere 15-minute ferry ride transports visitors to an archipelago representing the historical and spiritual soul of the region.</p>
+                        </div>
+                        <div class="gem-item">
+                            <div class="gem-icon">🌲</div>
+                            <h3 data-en="Croix des Gardes" data-fr="Croix des Gardes">Croix des Gardes</h3>
+                            <p data-en="Cannes' \"green lung,\" an 80-hectare protected forest offering spectacular panoramic views and mimosa blooms." data-fr="Le \"poumon vert\" de Cannes, une forêt protégée de 80 hectares offrant des vues panoramiques spectaculaires et des floraisons de mimosa.">Cannes' "green lung," an 80-hectare protected forest offering spectacular panoramic views and mimosa blooms.</p>
+                        </div>
+                        <div class="gem-item">
+                            <div class="gem-icon">🎨</div>
+                            <h3 data-en="Hidden Canvases" data-fr="Toiles Cachées">Hidden Canvases</h3>
+                            <p data-en="Les Murs Peints project has transformed the city into a free, open-air gallery celebrating its cinematic heritage." data-fr="Le projet Les Murs Peints a transformé la ville en une galerie gratuite à ciel ouvert célébrant son héritage cinématographique.">Les Murs Peints project has transformed the city into a free, open-air gallery celebrating its cinematic heritage.</p>
+                        </div>
+                        <div class="gem-item">
+                            <div class="gem-icon">🛑️</div>
+                            <h3 data-en="Authentic Shopping" data-fr="Shopping Authentique">Authentic Shopping</h3>
+                            <p data-en="Rue Meynadier and Rue Hoche offer specialized shopping experiences reflecting local Provençal life." data-fr="La rue Meynadier et la rue Hoche offrent des expériences de shopping spécialisées reflétant la vie provençale locale.">Rue Meynadier and Rue Hoche offer specialized shopping experiences reflecting local Provençal life.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cuisine Section -->
+            <section id="cuisine" class="cuisine-section">
+                <div class="container">
+                    <h2 class="section-title" data-en="A Taste of Provence" data-fr="Un Goût de Provence">A Taste of Provence</h2>
+                    <div class="cuisine-intro">
+                        <p data-en="The gastronomy of Cannes is a blend of sun-drenched Provençal tradition and sophisticated international creativity." data-fr="La gastronomie de Cannes est un mélange de tradition provençale ensoleillée et de créativité internationale sophistiquée.">The gastronomy of Cannes is a blend of sun-drenched Provençal tradition and sophisticated international creativity.</p>
+                    </div>
+                    
+                    <div class="market-section">
+                        <div class="market-content">
+                            <div class="market-text">
+                                <h3 data-en="Marché Forville" data-fr="Marché Forville">Marché Forville</h3>
+                                <p data-en="The city's vibrant covered market - the \"belly of Cannes.\" A daily ritual and sensory immersion into Provençal life." data-fr="Le marché couvert dynamique de la ville - le \"ventre de Cannes\". Un rituel quotidien et une immersion sensorielle dans la vie provençale.">The city's vibrant covered market - the "belly of Cannes." A daily ritual and sensory immersion into Provençal life.</p>
+                                <div class="market-hours">
+                                    <strong data-en="Open:" data-fr="Ouvert:">Open:</strong> 7:00 AM - 1:00 PM (Tue-Sun)
+                                </div>
+                            </div>
+                            <div class="market-image">
+                                <img src="images/forville-market.jpg" alt="Forville Market" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dishes-grid">
+                        <div class="dish-card">
+                            <h4 data-en="Bouillabaisse" data-fr="Bouillabaisse">Bouillabaisse</h4>
+                            <p data-en="The legendary fish stew from Marseille, served with saffron-infused broth and rouille." data-fr="Le légendaire ragoût de poisson de Marseille, servi avec un bouillon au safran et de la rouille.">The legendary fish stew from Marseille, served with saffron-infused broth and rouille.</p>
+                        </div>
+                        <div class="dish-card">
+                            <h4 data-en="Pissaladière" data-fr="Pissaladière">Pissaladière</h4>
+                            <p data-en="A savory tart topped with caramelized onions, anchovies, and black Niçoise olives." data-fr="Une tarte salée garnie d'oignons caramelélisés, d'anchois et d'olives noires niçoises.">A savory tart topped with caramelized onions, anchovies, and black Niçoise olives.</p>
+                        </div>
+                        <div class="dish-card">
+                            <h4 data-en="Socca" data-fr="Socca">Socca</h4>
+                            <p data-en="A delicious pancake made from chickpea flour and olive oil, baked until crispy." data-fr="Une délicieuse crêpe à base de farine de pois chiches et d'huile d'olive, cuite jusqu'à être croustillante.">A delicious pancake made from chickpea flour and olive oil, baked until crispy.</p>
+                        </div>
+                        <div class="dish-card">
+                            <h4 data-en="Soupe au Pistou" data-fr="Soupe au Pistou">Soupe au Pistou</h4>
+                            <p data-en="A vibrant summer vegetable soup with a generous dollop of pistou." data-fr="Une soupe d'été aux légumes vibrants avec une généreuse cuillerée de pistou.">A vibrant summer vegetable soup with a generous dollop of pistou.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Itinerary Section -->
+            <section id="itinerary" class="itinerary-section">
+                <div class="container">
+                    <h2 class="section-title" data-en="Your Perfect Journey" data-fr="Votre Voyage Parfait">Your Perfect Journey</h2>
+                    <div class="itinerary-tabs">
+                        <button class="tab-btn active" data-tab="3days" data-en="3 Days" data-fr="3 Jours">3 Days</button>
+                        <button class="tab-btn" data-tab="7days" data-en="7 Days" data-fr="7 Jours">7 Days</button>
+                    </div>
+                    
+                    <div class="itinerary-content">
+                        <div class="tab-content active" id="3days">
+                            <div class="day-card">
+                                <div class="day-header">
+                                    <span class="day-number">1</span>
+                                    <h3 data-en="Glamour & History" data-fr="Glamour et Histoire">Glamour & History</h3>
+                                </div>
+                                <div class="day-content">
+                                    <div class="time-slot">
+                                        <span class="time" data-en="Morning" data-fr="Matin">Morning</span>
+                                        <p data-en="Begin at the Marché Forville, then ascend into Le Suquet to explore the medieval castle and watchtower." data-fr="Commencez au marché Forville, puis montez dans Le Suquet pour explorer le château médiéval et la tour de guet.">Begin at the Marché Forville, then ascend into Le Suquet to explore the medieval castle and watchtower.</p>
+                                    </div>
+                                    <div class="time-slot">
+                                        <span class="time" data-en="Afternoon" data-fr="Après-midi">Afternoon</span>
+                                        <p data-en="Stroll along Boulevard de la Croisette, window shopping at luxury boutiques and admiring palace hotels." data-fr="Promenez-vous le long du Boulevard de la Croisette, en faisant du lèche-vitrine dans les boutiques de luxe et en admirant les hôtels palaces.">Stroll along Boulevard de la Croisette, window shopping at luxury boutiques and admiring palace hotels.</p>
+                                    </div>
+                                    <div class="time-slot">
+                                        <span class="time" data-en="Evening" data-fr="Soir">Evening</span>
+                                        <p data-en="Watch the sunset over the Esterel mountains and dine in Le Suquet for authentic Provençal cuisine." data-fr="Admirez le coucher du soleil sur les montagnes de l'Esterél et dînez au Suquet pour une cuisine provençale authentique.">Watch the sunset over the Esterel mountains and dine in Le Suquet for authentic Provençal cuisine.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="day-card">
+                                <div class="day-header">
+                                    <span class="day-number">2</span>
+                                    <h3 data-en="Island Escape" data-fr="Évasion Insulaire">Island Escape</h3>
+                                </div>
+                                <div class="day-content">
+                                    <div class="time-slot">
+                                        <span class="time" data-en="Morning" data-fr="Matin">Morning</span>
+                                        <p data-en="Ferry to Île Sainte-Marguerite. Visit Fort Royal and the Man in the Iron Mask's cell, then hike through pine forests." data-fr="Ferry vers l'Île Sainte-Marguerite. Visitez Fort Royal et la cellule de l'Homme au masque de fer, puis randonnez dans les forêts de pins.">Ferry to Île Sainte-Marguerite. Visit Fort Royal and the Man in the Iron Mask's cell, then hike through pine forests.</p>
+                                    </div>
+                                    <div class="time-slot">
+                                        <span class="time" data-en="Afternoon" data-fr="Après-midi">Afternoon</span>
+                                        <p data-en="Snorkel at the Underwater Ecomuseum, then ferry to Île Saint-Honorat to experience the Lérins Abbey's tranquility." data-fr="Plongez avec tuba au Musée sous-marin, puis prenez le ferry vers l'Île Saint-Honorat pour expérimenter la tranquillité de l'abbaye de Lérins.">Snorkel at the Underwater Ecomuseum, then ferry to Île Saint-Honorat to experience the Lérins Abbey's tranquility.</p>
+                                    </div>
+                                    <div class="time-slot">
+                                        <span class="time" data-en="Evening" data-fr="Soir">Evening</span>
+                                        <p data-en="Aperitif at a palace hotel bar followed by elegant beachfront dining on La Croisette." data-fr="Apéritif dans un bar d'hôtel palace suivi d'un dîner élégant en bord de mer sur La Croisette.">Aperitif at a palace hotel bar followed by elegant beachfront dining on La Croisette.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="day-card">
+                                <div class="day-header">
+                                    <span class="day-number">3</span>
+                                    <h3 data-en="Art, Nature & Departure" data-fr="Art, Nature et Départ">Art, Nature & Departure</h3>
+                                </div>
+                                <div class="day-content">
+                                    <div class="time-slot">
+                                        <span class="time" data-en="Morning" data-fr="Matin">Morning</span>
+                                        <p data-en="Hike in Croix des Gardes Natural Park or discover Les Murs Peints cinematic murals throughout the city." data-fr="Randonnez dans le parc naturel de la Croix des Gardes ou découvrez les fresques cinématographiques des Murs Peints à travers la ville.">Hike in Croix des Gardes Natural Park or discover Les Murs Peints cinematic murals throughout the city.</p>
+                                    </div>
+                                    <div class="time-slot">
+                                        <span class="time" data-en="Afternoon" data-fr="Après-midi">Afternoon</span>
+                                        <p data-en="Visit Chapelle Bellini, then shop on Rue Meynadier or Rue Hoche for authentic local souvenirs." data-fr="Visitez la Chapelle Bellini, puis faites vos achats rue Meynadier ou rue Hoche pour des souvenirs locaux authentiques.">Visit Chapelle Bellini, then shop on Rue Meynadier or Rue Hoche for authentic local souvenirs.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="7days">
+                            <div class="week-overview">
+                                <p data-en="A comprehensive 7-day Riviera immersion using Cannes as your luxurious base to explore the entire Côte d'Azur." data-fr="Une immersion complète de 7 jours sur la Riviera utilisant Cannes comme base luxueuse pour explorer toute la Côte d'Azur.">A comprehensive 7-day Riviera immersion using Cannes as your luxurious base to explore the entire Côte d'Azur.</p>
+                                <div class="week-grid">
+                                    <div class="week-day">
+                                        <h4 data-en="Day 1" data-fr="Jour 1">Day 1</h4>
+                                        <p data-en="Arrival and Cannes Introduction" data-fr="Arrivée et Introduction à Cannes">Arrival and Cannes Introduction</p>
+                                    </div>
+                                    <div class="week-day">
+                                        <h4 data-en="Day 2" data-fr="Jour 2">Day 2</h4>
+                                        <p data-en="Heart of Cannes Deep Dive" data-fr="Plongée au Cœur de Cannes">Heart of Cannes Deep Dive</p>
+                                    </div>
+                                    <div class="week-day">
+                                        <h4 data-en="Day 3" data-fr="Jour 3">Day 3</h4>
+                                        <p data-en="Artistic Antibes Day Trip" data-fr="Excursion Artistique à Antibes">Artistic Antibes Day Trip</p>
+                                    </div>
+                                    <div class="week-day">
+                                        <h4 data-en="Day 4" data-fr="Jour 4">Day 4</h4>
+                                        <p data-en="Grasse Perfume Capital & Hilltop Villages" data-fr="Grasse Capitale du Parfum et Villages Perchés">Grasse Perfume Capital & Hilltop Villages</p>
+                                    </div>
+                                    <div class="week-day">
+                                        <h4 data-en="Day 5" data-fr="Jour 5">Day 5</h4>
+                                        <p data-en="Lérins Islands Sanctuary" data-fr="Sanctuaire des Îles de Lérins">Lérins Islands Sanctuary</p>
+                                    </div>
+                                    <div class="week-day">
+                                        <h4 data-en="Day 6" data-fr="Jour 6">Day 6</h4>
+                                        <p data-en="Monaco Glamour Experience" data-fr="Expérience Glamour à Monaco">Monaco Glamour Experience</p>
+                                    </div>
+                                    <div class="week-day">
+                                        <h4 data-en="Day 7" data-fr="Jour 7">Day 7</h4>
+                                        <p data-en="Nice & Departure" data-fr="Nice et Départ">Nice & Departure</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="container">
+                    <div class="footer-content">
+                        <div class="footer-left">
+                            <h3>CANNES</h3>
+                            <p data-en="A Connoisseur's Guide to the Soul of the French Riviera" data-fr="Guide du Connaisseur de l'Âme de la Côte d'Azur">A Connoisseur's Guide to the Soul of the French Riviera</p>
+                        </div>
+                        <div class="footer-right">
+                            <div class="footer-links">
+                                <a href="#hero" data-en="Home" data-fr="Accueil">Home</a>
+                                <a href="#history" data-en="History" data-fr="Histoire">History</a>
+                                <a href="#attractions" data-en="Attractions" data-fr="Attractions">Attractions</a>
+                                <a href="#cuisine" data-en="Cuisine" data-fr="Cuisine">Cuisine</a>
+                            </div>
+                            <div class="footer-social">
+                                <p data-en="Experience the duality of glamour and authenticity" data-fr="Découvrez la dualité du glamour et de l'authenticité">Experience the duality of glamour and authenticity</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">
+                        <p data-en="&copy; 2024 Cannes Tourist Guide. Created for educational purposes." data-fr="&copy; 2024 Guide Touristique de Cannes. Créé à des fins éducatives.">&copy; 2024 Cannes Tourist Guide. Created for educational purposes.</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Custom Scripts -->
+    <script src="script-fixed.js"></script>
+</body>
+</html>

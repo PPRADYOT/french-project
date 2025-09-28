@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Translation</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 20px; 
+            background: #f0f0f0; 
+        }
+        .lang-toggle {
+            background: #d4ac0d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .debug {
+            background: #e8f5e8;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>Translation Test Page</h1>
+    
+    <button class="lang-toggle" id="lang-toggle">
+        <span class="lang-flag">🇫🇷</span>
+        <span class="lang-text">FR</span>
+    </button>
+    
+    <div class="content">
+        <h2 data-en="Welcome to Cannes" data-fr="Bienvenue à Cannes">Welcome to Cannes</h2>
+        <p data-en="This is a test paragraph in English" data-fr="Ceci est un paragraphe de test en français">This is a test paragraph in English</p>
+        <button data-en="Explore the Journey" data-fr="Découvrir le Voyage">Explore the Journey</button>
+    </div>
+    
+    <div class="debug">
+        <strong>Debug Info:</strong><br>
+        Current Language: <span id="debug-lang">en</span><br>
+        Elements Found: <span id="debug-count">0</span><br>
+        Button Clicks: <span id="debug-clicks">0</span><br>
+        Last Error: <span id="debug-error">none</span>
+    </div>
+
+    <script>
+        let currentLang = 'en';
+        let clickCount = 0;
+        
+        function updateDebug() {
+            document.getElementById('debug-lang').textContent = currentLang;
+            document.getElementById('debug-count').textContent = document.querySelectorAll('[data-en][data-fr]').length;
+            document.getElementById('debug-clicks').textContent = clickCount;
+        }
+        
+        function toggleLanguage() {
+            try {
+                clickCount++;
+                currentLang = currentLang === 'en' ? 'fr' : 'en';
+                console.log('Language toggled to:', currentLang);
+                
+                // Update button
+                const button = document.getElementById('lang-toggle');
+                const flag = button.querySelector('.lang-flag');
+                const text = button.querySelector('.lang-text');
+                
+                if (currentLang === 'fr') {
+                    flag.textContent = '🇬🇧';
+                    text.textContent = 'EN';
+                } else {
+                    flag.textContent = '🇫🇷';
+                    text.textContent = 'FR';
+                }
+                
+                // Update all translatable elements
+                const elements = document.querySelectorAll('[data-en][data-fr]');
+                console.log('Found elements:', elements.length);
+                
+                elements.forEach((element, index) => {
+                    const enText = element.getAttribute('data-en');
+                    const frText = element.getAttribute('data-fr');
+                    console.log(`Element ${index}:`, enText, '->', frText);
+                    
+                    if (enText && frText) {
+                        element.textContent = currentLang === 'en' ? enText : frText;
+                    }
+                });
+                
+                updateDebug();
+                document.getElementById('debug-error').textContent = 'none';
+                
+            } catch (error) {
+                console.error('Translation error:', error);
+                document.getElementById('debug-error').textContent = error.message;
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, setting up translation test');
+            
+            const button = document.getElementById('lang-toggle');
+            if (button) {
+                button.addEventListener('click', toggleLanguage);
+                console.log('Event listener added successfully');
+            } else {
+                console.error('Button not found!');
+            }
+            
+            updateDebug();
+        });
+    </script>
+</body>
+</html>
